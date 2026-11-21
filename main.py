@@ -1,6 +1,8 @@
-from Requisicoes import menu_requisicoes
+from informacoes import menu_informacoes
+from Requisicoes import menu_requisicoes, verificar_avisos_utilizador
 from catalogo import menu_catalogo
 from favoritos import menu_favoritos
+from prazos import menu_prazos
 from utilizadores import (
     criar_conta,
     iniciar_sessao,
@@ -59,10 +61,14 @@ def main():
 
         else:
             print(f"👤 Utilizador ligado: {utilizador_atual['username']} ({utilizador_atual['nome']})")
+            verificar_avisos_utilizador(dias_aviso=3, mostrar_se_vazio=False)
+            print()
             print("1. Catálogo")
             print("2. Requisições")
             print("3. Favoritos")
-            print("4. Conta")
+            print("4. Prazos")
+            print("5. Conta")
+            print("6. Informações")
             print("0. Sair")
 
             opcao = input("Escolhe uma opção: ").strip()
@@ -74,7 +80,11 @@ def main():
             elif opcao == "3":
                 menu_favoritos(utilizador_atual['username'])
             elif opcao == "4":
+                menu_prazos()
+            elif opcao == "5":
                 utilizador_atual = menu_conta(utilizador_atual, lista_utilizadores)
+            elif opcao == "6":
+                menu_informacoes()
             elif opcao == "0":
                 print("A sair da aplicação. Até logo!")
                 break
